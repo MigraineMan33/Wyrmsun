@@ -78,7 +78,7 @@ Window {
 			sidebarVisible: false
 			
 			onAccepted: {
-				var error_message = mod_manager.upload_mod(upload_mod_dialog.fileUrl)
+				var error_message = mod_manager.upload_mod(upload_mod_dialog.selectedFile)
 				
 				if (error_message.length > 0) {
 					error_dialog.text = error_message

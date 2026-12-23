@@ -11,6 +11,6 @@ FileDialog {
 	nameFilters: ["Stratagus Save Files (*.sav.gz *.sav)"]
 	
 	onAccepted: {
-		wyrmgus.load_game(load_game_dialog.fileUrl)
+		wyrmgus.load_game(load_game_dialog.selectedFile)
 	}
 }

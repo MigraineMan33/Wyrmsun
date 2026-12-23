@@ -11,7 +11,7 @@ FileDialog {
 	nameFilters: ["Stratagus Save Files (*.sav.gz *.sav)"]
 	
 	onAccepted: {
-		var file_url_str = save_game_dialog.fileUrl.toString()
+		var file_url_str = save_game_dialog.selectedFile.toString()
 		wyrmgus.call_lua_command("RunSaveGame(\"" + file_url_str + "\");")
 	}
 }

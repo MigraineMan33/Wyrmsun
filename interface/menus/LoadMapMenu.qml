@@ -81,7 +81,7 @@ MenuBase {
 		nameFilters: ["Wyrmsun Map Presentation Files (*.wmp *.wmp.gz *.smp.gz *.smp)"]
 		
 		onAccepted: {
-			wyrmgus.load_map_info(select_map_dialog.fileUrl)
+			wyrmgus.load_map_info(select_map_dialog.selectedFile)
 			load_map_menu.selected_map = wyrmgus.get_map_infos()[0]
 		}
 	}
