@@ -6,6 +6,7 @@ import ".."
 FileDialog {
 	id: save_game_dialog
 	title: qsTr("Save Game")
+	fileMode: FileDialog.SaveFile
 	defaultSuffix: ".sav.gz"
 	currentFolder: "file:" + wyrmgus.save_path
 	nameFilters: ["Stratagus Save Files (*.sav.gz *.sav)"]
