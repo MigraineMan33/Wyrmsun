@@ -56,7 +56,7 @@ DefineQuest("on_the_vanaquisl", {
 			"objective-type", "destroy_units",
 			"objective-string", "Destroy Vanaland's Chieftain's Hall",
 			"quantity", 1,
-			"unit-type", "unit-germanic-town-hall",
+			"unit-class", "town_hall", -- the Vana are Celtic and get the Gaulish town hall, so match the class rather than "unit-germanic-town-hall"
 			"faction", "vana_tribe"
 		}
 	},
