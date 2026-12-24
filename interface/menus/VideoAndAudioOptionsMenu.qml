@@ -136,6 +136,12 @@ MenuBase {
 				entries.push(potential_entry)
 			}
 			
+			//include a size set by resizing the window, so that opening this menu doesn't change it
+			var current_entry = wyrmgus.preferences.window_width + "x" + wyrmgus.preferences.window_height
+			if (!wyrmgus.preferences.window_maximized && entries.indexOf(current_entry) === -1 && wyrmgus.preferences.window_width >= minimum_width && wyrmgus.preferences.window_height >= minimum_height) {
+				entries.push(current_entry)
+			}
+			
 			entries.push("Maximized")
 			
 			return entries

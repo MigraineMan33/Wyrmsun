@@ -9,11 +9,12 @@ Window {
 	title: qsTr("Wyrmsun")
 	width: wyrmgus.preferences.fullscreen ? Screen.width : wyrmgus.preferences.window_width
 	height: wyrmgus.preferences.fullscreen ? Screen.height + 1 : wyrmgus.preferences.window_height //it needs to be +1 otherwise it becomes (non-borderless) fullscreen automatically
-	flags: wyrmgus.preferences.fullscreen ? (Qt.FramelessWindowHint | Qt.Window) : (Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint)
-	minimumWidth: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_width
-	minimumHeight: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : wyrmgus.preferences.window_height
-	maximumWidth: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_width
-	maximumHeight: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 9999 : wyrmgus.preferences.window_height
+	flags: wyrmgus.preferences.fullscreen ? (Qt.FramelessWindowHint | Qt.Window) : (Qt.Window | Qt.CustomizeWindowHint | Qt.WindowTitleHint | Qt.WindowSystemMenuHint | Qt.WindowMinimizeButtonHint | Qt.WindowMaximizeButtonHint | Qt.WindowCloseButtonHint)
+	//in windowed mode the window can be resized freely, down to the minimum size the interface needs
+	minimumWidth: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : get_minimum_window_width(wyrmgus.scale_factor)
+	minimumHeight: (wyrmgus.preferences.fullscreen || wyrmgus.preferences.window_maximized) ? 1 : get_minimum_window_height(wyrmgus.scale_factor)
+	maximumWidth: 9999
+	maximumHeight: 9999
 	color: "black"
 	
 	FontLoader {
@@ -58,7 +59,33 @@ Window {
 		}
 	}
 	
+	//remember a size set by resizing or maximizing the window
+	onWidthChanged: {
+		if (window.visible && !wyrmgus.preferences.fullscreen && window.visibility === Window.Windowed) {
+			wyrmgus.preferences.window_width = window.width
+		}
+	}
+	
+	onHeightChanged: {
+		if (window.visible && !wyrmgus.preferences.fullscreen && window.visibility === Window.Windowed) {
+			wyrmgus.preferences.window_height = window.height
+		}
+	}
+	
+	onVisibilityChanged: {
+		if (!window.visible || wyrmgus.preferences.fullscreen) {
+			return
+		}
+		
+		if (window.visibility === Window.Maximized) {
+			wyrmgus.preferences.window_maximized = true
+		} else if (window.visibility === Window.Windowed) {
+			wyrmgus.preferences.window_maximized = false
+		}
+	}
+	
 	onClosing: {
+		wyrmgus.preferences.save() //keep a window size set by resizing
 		window.visible = false
 		wyrmgus.exit()
 	}
