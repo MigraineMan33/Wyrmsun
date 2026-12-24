@@ -119,6 +119,25 @@ function HandleCheats(str)
 		ActionDefeat()
 	elseif (str == "fenrir") then
 		KillUnitAt("any", GetThisPlayer(), GetPlayerData(GetThisPlayer(), "TotalNumUnits"), {0, 0}, {MaxMapWidth, MaxMapHeight})
+	elseif (str == "iddqd") then -- Era of Datacenters development mode, for the human player only: invincible, free, and 1000x build, train, upgrade and research speed
+		local player = GetThisPlayer()
+		local speed_factor = 1000
+		local turning_on = not GetFreeCosts()
+		local speed_keys = {"SpeedBuild", "SpeedTrain", "SpeedUpgrade", "SpeedResearch"}
+		for i = 1, table.getn(speed_keys) do
+			if (turning_on) then
+				SetPlayerData(player, speed_keys[i], GetPlayerData(player, speed_keys[i]) * speed_factor)
+			else
+				SetPlayerData(player, speed_keys[i], GetPlayerData(player, speed_keys[i]) / speed_factor)
+			end
+		end
+		SetGodMode(turning_on)
+		SetFreeCosts(turning_on)
+		if (turning_on) then
+			AddMessage("Development mode on: invincible, free and instant")
+		else
+			AddMessage("Development mode off")
+		end
 	elseif (str == "hroptatyr") then
 		if (GetGodMode() == true) then
 			SetGodMode(false)
