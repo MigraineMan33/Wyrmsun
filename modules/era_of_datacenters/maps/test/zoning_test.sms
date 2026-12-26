@@ -1633,3 +1633,6 @@ unit = CreateUnit("unit_eod_medium_commercial_zone", 0, {16, 14})
 
 -- Player 1: a distant, passive opponent so the game doesn't end at once
 unit = CreateUnit("unit-dwarven-town-hall", 1, {33, 33})
+
+-- Era of Datacenters maps start fully explored: terrain is known, units are seen only within sight range
+RevealMap()

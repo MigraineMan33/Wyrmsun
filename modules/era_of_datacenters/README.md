@@ -38,3 +38,7 @@ Then restart the game. The generated files start with a `GENERATED` line; never 
 | `influence_range` | Tiles. Not used yet: needs the influence system. |
 
 Residences need no zone: they can go on any open ground.
+
+## Map conventions
+
+Every Era of Datacenters map ends its `.sms` script with `RevealMap()`. The terrain starts fully explored, so there's nothing to scout; units are still seen live only within some unit's sight range, and elsewhere you see the last known state.
