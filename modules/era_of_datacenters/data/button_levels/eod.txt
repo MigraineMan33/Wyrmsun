@@ -3,3 +3,6 @@ eod_zoning_level = {
 
 eod_housing_level = {
 }
+
+eod_commercial_level = {
+}

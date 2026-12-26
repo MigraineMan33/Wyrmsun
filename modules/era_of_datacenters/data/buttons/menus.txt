@@ -1,0 +1,73 @@
+eod_open_housing = {
+	pos = 11
+	icon = icon_germanic_farm
+	action = button
+	value = eod_housing_level
+	key = e
+	hint = "R~!esidences"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_cancel_housing = {
+	pos = 16
+	level = eod_housing_level
+	icon = icon_cancel
+	action = button
+	value = none
+	key = escape
+	hint = "Cancel (~<Esc~>)"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_open_commercial = {
+	pos = 12
+	icon = icon_germanic_smithy
+	action = button
+	value = eod_commercial_level
+	key = c
+	hint = "~!Commercial"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_cancel_commercial = {
+	pos = 16
+	level = eod_commercial_level
+	icon = icon_cancel
+	action = button
+	value = none
+	key = escape
+	hint = "Cancel (~<Esc~>)"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
