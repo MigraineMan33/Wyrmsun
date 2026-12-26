@@ -33,7 +33,7 @@ Then restart the game. The generated files start with a `GENERATED` line; never 
 | `time`, `copper`, `lumber` | Build cost |
 | `housing` | Population supported (a Farm supports 4) |
 | `menu_pos`, `hotkey` | Slot (1-15) and key in the Residences menu |
-| `worker_interval_s` | Average seconds between new Workers. Not used yet: needs an engine change. |
+| `worker_interval_s` | Average seconds between new Workers ("births"). A finished residence produces Workers on its own; births stop while housing is full. |
 | `satisfaction` | 0-100. Not used yet: needs the influence system. Will also scale the Worker rate. |
 | `influence_range` | Tiles. Not used yet: needs the influence system. |
 

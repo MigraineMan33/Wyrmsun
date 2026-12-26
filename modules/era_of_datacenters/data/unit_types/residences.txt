@@ -25,6 +25,10 @@ unit_eod_single_family_home = {
 	hit_points = 300
 	armor = 15
 	supply = 2
+	spawned_unit_classes = {
+		worker
+	}
+	spawn_interval = 300
 	missile = missile_none
 	priority = 20
 	explode_when_killed = missile_explosion
@@ -60,6 +64,10 @@ unit_eod_townhouses = {
 	hit_points = 500
 	armor = 15
 	supply = 6
+	spawned_unit_classes = {
+		worker
+	}
+	spawn_interval = 180
 	missile = missile_none
 	priority = 20
 	explode_when_killed = missile_explosion
@@ -95,6 +103,10 @@ unit_eod_condominiums = {
 	hit_points = 600
 	armor = 15
 	supply = 10
+	spawned_unit_classes = {
+		worker
+	}
+	spawn_interval = 120
 	missile = missile_none
 	priority = 20
 	explode_when_killed = missile_explosion
@@ -130,6 +142,10 @@ unit_eod_apartment_building = {
 	hit_points = 900
 	armor = 20
 	supply = 16
+	spawned_unit_classes = {
+		worker
+	}
+	spawn_interval = 60
 	missile = missile_none
 	priority = 20
 	explode_when_killed = missile_explosion

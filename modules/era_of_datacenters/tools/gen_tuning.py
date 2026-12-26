@@ -34,12 +34,11 @@ COLUMNS = {
     "hit_points": "int", "armor": "int", "housing": "int",
     "menu_pos": "int", "hotkey": "key",
     # in the table now, used by the game later
-    "worker_interval_s": "int",   # average seconds between Workers: needs the engine spawn-rate change
+    "worker_interval_s": "int",   # average seconds between new Workers ("births"); they stop when housing is full
     "satisfaction": "int",        # 0-100; will also scale the birth rate: needs the influence system
     "influence_range": "int",     # tiles: needs the influence system
 }
 PENDING = {
-    "worker_interval_s": "needs the engine spawn-rate change (build order step 4b)",
     "satisfaction": "needs the influence system; will also scale the Worker rate",
     "influence_range": "needs the influence system",
 }
@@ -106,6 +105,8 @@ def load():
             raise TableError(f"{r['id']}: menu_pos must be 1-15 (16 is the back button)")
         if r["footprint"][0] not in (2, 3, 4) or r["footprint"][0] != r["footprint"][1]:
             raise TableError(f"{r['id']}: footprint must be 2x2, 3x3 or 4x4")
+        if r["worker_interval_s"] < 1:
+            raise TableError(f"{r['id']}: worker_interval_s must be at least 1")
         if r["satisfaction"] > 100:
             raise TableError(f"{r['id']}: satisfaction must be 0-100")
     return rows
@@ -139,6 +140,10 @@ def unit_block(r):
 	hit_points = {r['hit_points']}
 	armor = {r['armor']}
 	supply = {r['housing']}
+	spawned_unit_classes = {{
+		worker
+	}}
+	spawn_interval = {r['worker_interval_s']}
 	missile = missile_none
 	priority = 20
 	explode_when_killed = missile_explosion
