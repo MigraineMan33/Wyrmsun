@@ -14,3 +14,27 @@ Zones, offices and data centers get a Salvage button (Delete). Zones refund noth
 
 - Test A, the empty medium zone east of the town hall: build an office on it, salvage the office, and check the zone is left behind.
 - Test B, the four medium zones in a square: salvage all four, build a large zone in the cleared space, then a data center on it.
+
+## Tuning tables
+
+Numbers that need frequent tuning live in CSV tables in `tuning/`, one row per unit type. The tables are the master copy; `tools/gen_tuning.py` turns them into game data:
+
+    python3 modules/era_of_datacenters/tools/gen_tuning.py
+
+Then restart the game. The generated files start with a `GENERATED` line; never edit them by hand. The script stops and writes nothing on an unknown or missing column, an empty cell or a bad number, and lists the columns the game doesn't use yet. The tables open in LibreOffice Calc; save them as CSV.
+
+### Residences
+
+`tuning/residences.csv` generates `data/unit_types/residences.txt` and `data/buttons/residences.txt`. Workers get a "Residences" button (E) with the four types; residences get a Salvage button (Delete). Art is borrowed from the base game.
+
+| Column | Meaning |
+| --- | --- |
+| `footprint`, `frame` | Size in tiles (2x2, 3x3 or 4x4) and the art's frame size in pixels |
+| `time`, `copper`, `lumber` | Build cost |
+| `housing` | Population supported (a Farm supports 4) |
+| `menu_pos`, `hotkey` | Slot (1-15) and key in the Residences menu |
+| `worker_interval_s` | Average seconds between new Workers. Not used yet: needs an engine change. |
+| `satisfaction` | 0-100. Not used yet: needs the influence system. Will also scale the Worker rate. |
+| `influence_range` | Tiles. Not used yet: needs the influence system. |
+
+Residences need no zone: they can go on any open ground.

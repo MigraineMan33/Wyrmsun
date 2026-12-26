@@ -1,0 +1,5 @@
+id,name,description,footprint,image,frame,icon,time,copper,lumber,hit_points,armor,housing,worker_interval_s,satisfaction,influence_range,menu_pos,hotkey
+unit_eod_single_family_home,Single Family Home,"Small, cheap and content. Houses the fewest people.",2x2,germanic/buildings/farm.png,64x64,icon_germanic_farm,60,300,200,300,15,2,300,90,2,1,s
+unit_eod_townhouses,Townhouses,"Multi-family dwellings: more people per lot, a little less content.",3x3,buildings/germanic/barracks.png,96x96,icon_germanic_barracks,90,700,400,500,15,6,180,70,4,2,t
+unit_eod_condominiums,Condominiums,"Same lot as townhouses, denser and pricier.",3x3,buildings/germanic/smithy.png,96x96,icon_germanic_smithy,110,1100,500,600,15,10,120,60,4,3,c
+unit_eod_apartment_building,Apartment Building,"Most people, least content, widest reach.",4x4,buildings/gaulish/town_hall.png,128x128,gaulish_town_hall,150,1800,900,900,20,16,60,40,6,4,a
