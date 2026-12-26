@@ -1,0 +1,7 @@
+name = "EoD Test: Zoning"
+map_size = { 40 40 }
+player_types = {
+	person
+	person
+}
+settings = classic_skirmish

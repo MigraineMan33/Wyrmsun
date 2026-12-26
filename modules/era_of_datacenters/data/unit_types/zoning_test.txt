@@ -1,0 +1,113 @@
+# Zoning test types. Placeholder art from the base game; see the module README.
+
+unit_eod_medium_commercial_zone = {
+	name = "Medium Commercial Zone"
+	parent = unit_template_building_site
+	description = "A lot zoned for a medium commercial building. Permit fees are not refunded."
+	image_file = "buildings/sites/minor_building_site.png"
+	frame_size = { 64 64 }
+	icon = icon_build_basic_structure
+	tile_size = { 2 2 }
+	box_size = { 64 64 }
+	corpse_type = unit_destroyed_2x2_place
+	costs = {
+		time = 60
+		copper = 100
+	}
+	salvage_factor = 0
+}
+
+unit_eod_large_commercial_zone = {
+	name = "Large Commercial Zone"
+	parent = unit_template_building_site
+	description = "A lot zoned for a large commercial building. Permit fees are not refunded."
+	image_file = "buildings/sites/major_building_site.png"
+	frame_size = { 128 128 }
+	icon = icon_build_basic_structure
+	tile_size = { 4 4 }
+	box_size = { 128 128 }
+	corpse_type = unit_destroyed_4x4_place
+	costs = {
+		time = 120
+		copper = 300
+	}
+	salvage_factor = 0
+}
+
+unit_eod_test_office = {
+	name = "Office Building (Test)"
+	parent = unit_template_building
+	description = "Test building. Must be built on a medium commercial zone."
+	image_file = "buildings/celtic/farm.png"
+	frame_size = { 70 66 }
+	icon = celtic_farm
+	tile_size = { 2 2 }
+	box_size = { 64 64 }
+	construction = land_building
+	corpse_type = unit_destroyed_2x2_place
+	costs = {
+		time = 100
+		copper = 500
+		lumber = 500
+	}
+	hit_points = 400
+	armor = 20
+	missile = missile_none
+	priority = 20
+	explode_when_killed = missile_explosion
+	domain = land
+	salvage_factor = 50
+	build_restrictions = {
+		and = {
+			on_top = {
+				type = unit_eod_medium_commercial_zone
+				replace_on_die = true
+				replace_on_build = true
+			}
+		}
+	}
+	build_restrictions_string = "Must be built on a Medium Commercial Zone"
+	sounds = {
+		selected = click
+		dead = building_destroyed
+	}
+}
+
+unit_eod_test_data_center = {
+	name = "Data Center (Test)"
+	parent = unit_template_building
+	description = "Test building. Must be built on a large commercial zone."
+	image_file = "buildings/gaulish/town_hall.png"
+	frame_size = { 128 128 }
+	icon = gaulish_town_hall
+	tile_size = { 4 4 }
+	box_size = { 128 128 }
+	construction = land_building
+	corpse_type = unit_destroyed_4x4_place
+	costs = {
+		time = 200
+		copper = 2000
+		lumber = 1000
+	}
+	hit_points = 1200
+	armor = 20
+	missile = missile_none
+	priority = 20
+	explode_when_killed = missile_explosion
+	domain = land
+	salvage_factor = 50
+	build_restrictions = {
+		and = {
+			on_top = {
+				type = unit_eod_large_commercial_zone
+				replace_on_die = true
+				replace_on_build = true
+			}
+		}
+	}
+	build_restrictions_string = "Must be built on a Large Commercial Zone"
+	sounds = {
+		selected = click
+		dead = building_destroyed
+	}
+}

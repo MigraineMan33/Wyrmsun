@@ -1,0 +1,123 @@
+eod_open_zoning = {
+	pos = 10
+	icon = icon_build_basic_structure
+	action = button
+	value = eod_zoning_level
+	key = z
+	hint = "~!Zoning and Permits"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_build_medium_commercial_zone = {
+	pos = 1
+	level = eod_zoning_level
+	action = build
+	value = unit_eod_medium_commercial_zone
+	key = m
+	hint = "Zone ~!Medium Commercial"
+	popup = popup_building
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_build_large_commercial_zone = {
+	pos = 2
+	level = eod_zoning_level
+	action = build
+	value = unit_eod_large_commercial_zone
+	key = l
+	hint = "Zone ~!Large Commercial"
+	popup = popup_building
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_build_test_office = {
+	pos = 5
+	level = eod_zoning_level
+	action = build
+	value = unit_eod_test_office
+	key = o
+	hint = "Build ~!Office (Test)"
+	popup = popup_building
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_build_test_data_center = {
+	pos = 6
+	level = eod_zoning_level
+	action = build
+	value = unit_eod_test_data_center
+	key = d
+	hint = "Build ~!Data Center (Test)"
+	popup = popup_building
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_cancel_zoning = {
+	pos = 16
+	level = eod_zoning_level
+	icon = icon_cancel
+	action = button
+	value = none
+	key = escape
+	hint = "Cancel (~<Esc~>)"
+	popup = popup_commands
+	unit_classes = {
+		worker
+		skilled_miner
+		expert_miner
+		journeyman_smith
+		master_smith
+		grandmaster_smith
+	}
+}
+
+eod_salvage_zoning_test = {
+	pos = 16
+	icon = icon_salvage
+	action = salvage
+	key = delete
+	hint = "Salvage (~<Del~>)"
+	popup = popup_commands
+	unit_types = {
+		unit_eod_medium_commercial_zone
+		unit_eod_large_commercial_zone
+		unit_eod_test_office
+		unit_eod_test_data_center
+	}
+}
