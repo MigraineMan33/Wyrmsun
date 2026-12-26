@@ -53,8 +53,8 @@ eod_build_large_commercial_zone = {
 }
 
 eod_build_test_office = {
-	pos = 5
-	level = eod_zoning_level
+	pos = 10
+	level = build_structure_level_2
 	action = build
 	value = unit_eod_test_office
 	key = o
@@ -71,8 +71,8 @@ eod_build_test_office = {
 }
 
 eod_build_test_data_center = {
-	pos = 6
-	level = eod_zoning_level
+	pos = 11
+	level = build_structure_level_2
 	action = build
 	value = unit_eod_test_data_center
 	key = d

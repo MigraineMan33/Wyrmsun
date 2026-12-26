@@ -9,7 +9,7 @@ The engine loads every folder in `Wyrmsun/modules/` as a module, enabled by defa
 `maps/test/zoning_test.wmp` ("EoD Test: Zoning") is a flat 40x40 map for testing zoning and salvage.
 Test types are in `data/unit_types/zoning_test.txt`; their art is borrowed from the base game.
 
-Workers get a "Zoning and Permits" button (Z) that opens a menu with the two zone types and two test buildings.
+Workers get a "Zoning and Permits" button (Z) with the two zone types. The test office and data center are on the second page of the Build menu.
 Zones, offices and data centers get a Salvage button (Delete). Zones refund nothing when salvaged; the test buildings refund half.
 
 - Test A, the empty medium zone east of the town hall: build an office on it, salvage the office, and check the zone is left behind.
